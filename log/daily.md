@@ -1,0 +1,1 @@
+- 2026-12-24: Read the error message twice before searching it.
