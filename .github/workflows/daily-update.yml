@@ -1,0 +1,41 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 08:47 IST
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write today's entry
+        run: |
+          mkdir -p log
+          TODAY=$(TZ=Asia/Kolkata date +"%Y-%m-%d")
+          TIPS=(
+            "Ship small, ship often."
+            "Read the error message twice before searching it."
+            "Name things for what they do, not how they do it."
+            "Automate the task you did three times this week."
+            "Write the README before the code."
+            "A slow, correct program beats a fast, wrong one."
+            "Commit messages are notes to your future self."
+          )
+          TIP=${TIPS[$(( 10#$(date +%j) % ${#TIPS[@]} ))]}
+          echo "- $TODAY: $TIP" >> log/daily.md
+          sed -i "s/^Last updated: .*/Last updated: $TODAY/" log/README.md 2>/dev/null || true
+          [ -f log/README.md ] || printf "# Daily log\n\nLast updated: %s\n\nSee daily.md for the full log.\n" "$TODAY" > log/README.md
+
+      - name: Commit
+        run: |
+          git config user.name "Siddhartha Lenka"
+          git config user.email "239508757+siddhartha-cpu@users.noreply.github.com"
+          git add log
+          git diff --cached --quiet || git commit -m "Daily log: $(TZ=Asia/Kolkata date +%Y-%m-%d)"
+          git push
