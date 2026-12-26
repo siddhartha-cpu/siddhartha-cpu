@@ -1,3 +1,4 @@
 - 2026-12-24: Read the error message twice before searching it.
 - 2026-12-25: Name things for what they do, not how they do it.
 - 2026-12-25: Name things for what they do, not how they do it.
+- 2026-12-26: Automate the task you did three times this week.
