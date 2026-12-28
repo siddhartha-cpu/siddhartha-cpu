@@ -3,3 +3,4 @@
 - 2026-12-25: Name things for what they do, not how they do it.
 - 2026-12-26: Automate the task you did three times this week.
 - 2026-12-27: Write the README before the code.
+- 2026-12-28: A slow, correct program beats a fast, wrong one.
