@@ -6,3 +6,4 @@
 - 2026-12-28: A slow, correct program beats a fast, wrong one.
 - 2026-12-29: Commit messages are notes to your future self.
 - 2026-12-30: Ship small, ship often.
+- 2026-12-31: Read the error message twice before searching it.
