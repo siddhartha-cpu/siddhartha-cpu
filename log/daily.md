@@ -8,3 +8,4 @@
 - 2026-12-30: Ship small, ship often.
 - 2026-12-31: Read the error message twice before searching it.
 - 2027-01-01: Read the error message twice before searching it.
+- 2027-01-02: Name things for what they do, not how they do it.
